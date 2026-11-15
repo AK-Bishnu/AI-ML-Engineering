@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="PhishGuard - AI-powered phishing URL detection.">
+    <title>PhishGuard | URL Checker</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <header class="header">
+        <div class="brand">
+            <div class="brand-icon">P</div>
+            <span>Phish<span>Guard</span></span>
+        </div>
+        <div class="header-label">
+            <span class="status-dot"></span>
+            URL Security Checker
+        </div>
+    </header>
+
+    <main class="main-container">
+        <section class="checker-card">
+            <div class="intro">
+                <div class="shield-icon">🛡️</div>
+                <h1>Check before you click.</h1>
+                <p>Enter a website URL to check whether it may be phishing.</p>
+            </div>
+
+            <form id="url-form">
+                <label for="url-input">Website URL</label>
+
+                <div class="input-row">
+                    <input
+                        type="text"
+                        id="url-input"
+                        placeholder="https://example.com"
+                        autocomplete="url"
+                        spellcheck="false"
+                        required
+                    >
+                    <button type="submit" id="analyze-button">
+                        Analyze <span>→</span>
+                    </button>
+                </div>
+            </form>
+
+            <p class="input-note">
+                Analysis is based on URL characteristics only.
+            </p>
+
+            <div id="loading" class="loading hidden" role="status">
+                <div class="spinner"></div>
+                <span>Analyzing URL...</span>
+            </div>
+
+            <div id="error-card" class="error-card hidden" role="alert">
+                <span>!</span>
+                <p id="error-message">Unable to analyze this URL.</p>
+            </div>
+
+            <section id="result-section" class="result-section hidden" aria-live="polite">
+                <div class="result-divider"></div>
+
+                <div id="result-status" class="result-status">
+                    <div id="result-icon" class="result-icon">✓</div>
+                    <div class="result-title">
+                        <span>ANALYSIS RESULT</span>
+                        <h2 id="prediction-text">Likely Legitimate</h2>
+                    </div>
+                    <span class="result-badge">Completed</span>
+                </div>
+
+                <div class="analyzed-url">
+                    <span>Analyzed URL</span>
+                    <p id="analyzed-url-text"></p>
+                </div>
+
+                <div class="probability-heading">
+                    <h3>Probability breakdown</h3>
+                    <span>Model estimates</span>
+                </div>
+
+                <div class="probability-item">
+                    <div class="probability-label">
+                        <span><i class="dot phishing-dot"></i>Phishing</span>
+                        <strong id="phishing-value">0.0%</strong>
+                    </div>
+                    <div class="progress-track">
+                        <div id="phishing-bar" class="progress-fill phishing-fill"></div>
+                    </div>
+                </div>
+
+                <div class="probability-item">
+                    <div class="probability-label">
+                        <span><i class="dot legitimate-dot"></i>Legitimate</span>
+                        <strong id="legitimate-value">0.0%</strong>
+                    </div>
+                    <div class="progress-track">
+                        <div id="legitimate-bar" class="progress-fill legitimate-fill"></div>
+                    </div>
+                </div>
+
+                <p id="result-message" class="result-message"></p>
+
+                <button type="button" id="check-another" class="reset-button">
+                    Check another URL ↻
+                </button>
+            </section>
+
+            <p class="disclaimer">
+                Model predictions are estimates, not guarantees of website safety.
+            </p>
+        </section>
+    </main>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
