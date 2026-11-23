@@ -1,5 +1,7 @@
 # Used Vehicle Price Estimator
-[![Live Demo](https://used-vehicle-price-estimator.onrender.com)
+
+## Live Demo
+[https://used-vehicle-price-estimator.onrender.com](https://used-vehicle-price-estimator.onrender.com)
 
 An end-to-end machine learning application that predicts the estimated selling price of a used vehicle based on its specifications.
 
