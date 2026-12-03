@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobFit | Smart Job Matching</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="navbar-inner">
+            <a href="#" class="logo" aria-label="JobFit home">
+                <svg class="logo-mark" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false">
+                    <rect width="32" height="32" rx="9" fill="currentColor"/>
+                    <path d="M9.5 16.5l4.4 4.4 8.6-9.3" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="logo-text">Job<span>Fit</span></span>
+            </a>
+            <nav aria-label="Primary">
+                <a href="#analyzer">Job Analyzer</a>
+                <a href="#profile">My Profile</a>
+            </nav>
+            <div class="nav-tag">AI-Powered Matching</div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <div class="hero-copy">
+                <p class="eyebrow">SMART CAREER ASSISTANT</p>
+                <h1>Find the job that<br><span>fits you.</span></h1>
+                <p class="hero-text">
+                    Analyze job descriptions, understand requirements,
+                    and discover how well your profile matches.
+                </p>
+                <div class="hero-actions">
+                    <a class="primary-btn" href="#analyzer">Analyze a job</a>
+                    <a class="ghost-btn" href="#profile">Set up profile</a>
+                </div>
+            </div>
+
+            <ol class="steps-card" aria-label="How JobFit works">
+                <li>
+                    <span class="step-num">1</span>
+                    <div>
+                        <strong>Save your profile</strong>
+                        <span>Skills, experience and work preferences.</span>
+                    </div>
+                </li>
+                <li>
+                    <span class="step-num">2</span>
+                    <div>
+                        <strong>Paste a job description</strong>
+                        <span>Regex and LLM extraction work together.</span>
+                    </div>
+                </li>
+                <li>
+                    <span class="step-num">3</span>
+                    <div>
+                        <strong>Review your match</strong>
+                        <span>Compatibility score, gaps and requirements.</span>
+                    </div>
+                </li>
+            </ol>
+        </section>
+
+        <section class="section" id="profile">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">YOUR INFORMATION</p>
+                    <h2>Candidate Profile</h2>
+                    <p class="muted">Save your profile to calculate job compatibility.</p>
+                </div>
+                <span class="status" id="profileStatus" role="status">Not loaded</span>
+            </div>
+
+            <form id="profileForm" class="panel">
+                <div class="form-section">
+                    <h3 class="form-section-title">About you</h3>
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="fullName">Full name *</label>
+                            <input id="fullName" required placeholder="Your full name" autocomplete="name">
+                        </div>
+
+                        <div class="field">
+                            <label for="location">Location</label>
+                            <input id="location" placeholder="Dhaka, Bangladesh">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3 class="form-section-title">Background</h3>
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="experience">Experience (years)</label>
+                            <input id="experience" type="number" min="0" step="0.5" placeholder="e.g. 1">
+                        </div>
+
+                        <div class="field">
+                            <label for="education">Education</label>
+                            <input id="education" placeholder="Bachelor's in Computer Science">
+                        </div>
+
+                        <div class="field full">
+                            <label for="skills">Your skills *</label>
+                            <input id="skills" required placeholder="Python, FastAPI, SQL, Machine Learning">
+                            <small>Separate skills with commas.</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3 class="form-section-title">Work preferences</h3>
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="workMode">Preferred work mode</label>
+                            <select id="workMode">
+                                <option value="">Not specified</option>
+                                <option>On-site</option>
+                                <option>Remote</option>
+                                <option>Hybrid</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="employmentType">Employment type</label>
+                            <select id="employmentType">
+                                <option value="">Not specified</option>
+                                <option>Full-time</option>
+                                <option>Part-time</option>
+                                <option>Internship</option>
+                                <option>Contract</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button class="primary-btn" type="submit" id="saveProfileBtn">
+                        Save Profile
+                    </button>
+                    <span id="profileMessage" class="message" role="status" aria-live="polite"></span>
+                </div>
+            </form>
+        </section>
+
+        <section class="section" id="analyzer">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">AI JOB ANALYSIS</p>
+                    <h2>Analyze a Job</h2>
+                    <p class="muted">Paste a job description to extract its details and check compatibility.</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <label for="jobDescription">Job description</label>
+                <textarea id="jobDescription" rows="12"
+                    placeholder="Paste the full job posting here: title, company, responsibilities, requirements, salary and benefits..."></textarea>
+                <div class="form-actions">
+                    <button class="primary-btn primary-btn--lg" id="analyzeBtn">
+                        <span id="analyzeBtnText">Analyze Job →</span>
+                    </button>
+                    <span id="analyzeMessage" class="message" role="status" aria-live="polite"></span>
+                </div>
+            </div>
+        </section>
+
+        <section id="results" class="section hidden">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">ANALYSIS RESULTS</p>
+                    <div class="title-row">
+                        <h2>Job Analysis</h2>
+                        <div class="extraction-badges" id="extractionBadges" aria-label="Hybrid extraction contribution">
+                            <span class="method-badge" id="regexBadge">
+                                <span class="method-dot method-dot--regex" aria-hidden="true"></span>
+                                Regex: <strong id="regexPercent">—</strong>
+                            </span>
+                            <span class="method-badge" id="llmBadge">
+                                <span class="method-dot method-dot--llm" aria-hidden="true"></span>
+                                LLM: <strong id="llmPercent">—</strong>
+                            </span>
+                        </div>
+                    </div>
+                    <p class="muted">Here's what we found about this opportunity.</p>
+                </div>
+            </div>
+
+            <div class="result-top">
+                <div class="panel score-panel" data-tier="">
+                    <p class="eyebrow">YOUR COMPATIBILITY</p>
+                    <div class="score-number">
+                        <span id="scoreValue">0</span><small>%</small>
+                    </div>
+                    <div class="progress-track" role="presentation">
+                        <div id="scoreBar" class="progress-fill"></div>
+                    </div>
+                    <p id="scoreDescription" class="muted">Your match with this job.</p>
+                </div>
+
+                <div class="panel gaps-panel">
+                    <p class="eyebrow">AREAS TO IMPROVE</p>
+                    <h3>Key Gaps</h3>
+                    <ul id="gapsList" class="gaps-list"></ul>
+                </div>
+            </div>
+
+            <div class="panel result-panel">
+                <p class="eyebrow">JOB INFORMATION</p>
+                <h3 id="jobTitle" class="job-title">Job Title</h3>
+                <p id="companyName" class="muted company"></p>
+                <div class="info-grid" id="jobInfo"></div>
+                <div class="subsection">
+                    <h4>Benefits</h4>
+                    <div id="benefitsList" class="chips"></div>
+                </div>
+            </div>
+
+            <div class="result-columns">
+                <div class="panel result-panel">
+                    <p class="eyebrow">WHAT YOU NEED</p>
+                    <h3>Required Skills</h3>
+                    <div id="skillsList" class="chips"></div>
+                </div>
+
+                <div class="panel result-panel">
+                    <p class="eyebrow">THE ROLE</p>
+                    <h3>Responsibilities</h3>
+                    <ul id="responsibilitiesList" class="responsibilities"></ul>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>JobFit · Understand opportunities. Make smarter career decisions.</p>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
