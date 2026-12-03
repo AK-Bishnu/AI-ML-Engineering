@@ -1,15 +1,9 @@
-# Python
-__pycache__/
-*.py[cod]
-.venv/
-venv/
-
-# Environment variables
 .env
-
-# ML experiment artifacts
-mlruns/
-
-# IDE and system files
-.vscode/
-.DS_Store
+backend/.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+backend/jobfit.db
+*.db
